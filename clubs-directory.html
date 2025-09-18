@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>College Event & Club Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(-45deg, #1e293b, #0f172a, #1e40af, #9333ea);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .glow {transition: all 0.3s; box-shadow: 0 0 8px rgba(255,255,255,.3);}
+    .glow:hover {transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,.6);}
+    .hidden {display:none;}
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col items-center justify-center p-6">
+
+  <!-- NAVIGATION -->
+  <div class="fixed top-0 left-0 w-full bg-black/30 backdrop-blur-md p-3 flex justify-center gap-4 z-50">
+    <button onclick="showPage('home')" class="px-4 py-2 rounded bg-indigo-600 glow">🏠 Home</button>
+    <button onclick="showPage('events')" class="px-4 py-2 rounded bg-emerald-600 glow">📅 Events</button>
+    <button onclick="showPage('clubs')" class="px-4 py-2 rounded bg-blue-600 glow">👥 Clubs</button>
+    <button onclick="showPage('map')" class="px-4 py-2 rounded bg-teal-600 glow">🗺 Campus Map</button>
+    <button onclick="showPage('chat')" class="px-4 py-2 rounded bg-orange-600 glow">💬 Teams/Chat</button>
+    <button onclick="showPage('gallery')" class="px-4 py-2 rounded bg-pink-600 glow">🖼 Gallery</button>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page mt-24 text-center">
+    <h1 class="text-5xl font-extrabold mb-4 animate-bounce">🎓 College Event & Club Hub</h1>
+    <p class="text-lg text-gray-200 mb-6">Stay connected • Join clubs • Discover events • Create memories</p>
+    <div class="max-w-md mx-auto bg-black/40 p-4 rounded-xl">
+      <h2 class="font-semibold mb-2">📢 Notifications</h2>
+      <ul id="notifications" class="text-sm text-gray-300 list-disc pl-5 text-left">
+        <li>Welcome Fair starts Sept 20!</li>
+        <li>Hackathon registrations closing soon.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EVENTS PAGE -->
+  <div id="events" class="page hidden mt-24 w-full max-w-2xl">
+    <h2 class="text-3xl font-bold mb-4">📅 Upcoming Events</h2>
+    <!-- Interactive calendar mock -->
+    <div class="grid grid-cols-7 gap-2 mb-4 text-center text-sm">
+      <div class="bg-slate-800 p-2 rounded">Mon</div>
+      <div class="bg-slate-800 p-2 rounded">Tue</div>
+      <div class="bg-slate-800 p-2 rounded">Wed</div>
+      <div class="bg-slate-800 p-2 rounded">Thu</div>
+      <div class="bg-slate-800 p-2 rounded">Fri</div>
+      <div class="bg-slate-800 p-2 rounded">Sat</div>
+      <div class="bg-slate-800 p-2 rounded">Sun</div>
+    </div>
+    <!-- Event List -->
+    <div id="event-list" class="space-y-4">
+      <div class="p-4 bg-slate-800 rounded glow">
+        <h3 class="font-semibold">Welcome Fair 2025</h3>
+        <p class="text-sm text-gray-400">Sept 20 • Main Quad</p>
+        <button onclick="openEvent('Welcome Fair 2025')" class="mt-2 px-3 py-1 bg-indigo-600 rounded text-sm">View & RSVP</button>
+      </div>
+    </div>
+    <!-- Create Event -->
+    <h3 class="text-xl font-semibold mt-6 mb-2">➕ Create Event</h3>
+    <form id="event-form" class="space-y-2">
+      <input id="title" placeholder="Title" class="w-full p-2 bg-slate-800 rounded" required>
+      <input id="date" type="date" class="w-full p-2 bg-slate-800 rounded" required>
+      <input id="location" placeholder="Location" class="w-full p-2 bg-slate-800 rounded" required>
+      <textarea id="description" placeholder="Description" class="w-full p-2 bg-slate-800 rounded"></textarea>
+      <button class="px-4 py-2 bg-emerald-600 rounded glow">Add Event</button>
+    </form>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div id="event-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div class="bg-slate-900 p-6 rounded-xl w-80">
+      <h3 id="modal-title" class="text-xl font-bold mb-2"></h3>
+      <p class="text-sm text-gray-300 mb-3">Details about this event...</p>
+      <button onclick="alert('RSVP Confirmed!')" class="px-4 py-2 bg-emerald-600 rounded glow">✅ RSVP</button>
+      <button onclick="closeEvent()" class="ml-2 px-4 py-2 bg-gray-600 rounded">❌ Close</button>
+    </div>
+  </div>
+
+  <!-- CLUBS PAGE -->
+  <div id="clubs" class="page hidden mt-24 w-full max-w-2xl">
+    <h2 class="text-3xl font-bold mb-4">👥 Campus Clubs</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="p-4 bg-slate-800 rounded glow">
+        <h3 class="font-semibold">Cultural Society</h3>
+        <p class="text-sm text-gray-400">Festivals & performances</p>
+        <button onclick="openClub('Cultural Society')" class="mt-2 px-3 py-1 bg-indigo-600 rounded text-sm">View</button>
+      </div>
+      <div class="p-4 bg-slate-800 rounded glow">
+        <h3 class="font-semibold">Sports Club</h3>
+        <p class="text-sm text-gray-400">Matches & training</p>
+        <button onclick="openClub('Sports Club')" class="mt-2 px-3 py-1 bg-indigo-600 rounded text-sm">View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPUS MAP PAGE (Mock) -->
+  <div id="map" class="page hidden mt-24 text-center">
+    <h2 class="text-3xl font-bold mb-4">🗺 Campus Map</h2>
+    <div class="bg-slate-800 w-96 h-64 mx-auto rounded flex items-center justify-center">[Map Placeholder]</div>
+    <p class="text-sm text-gray-300 mt-2">Click markers to view event locations (mock)</p>
+  </div>
+
+  <!-- TEAMS/CHAT PAGE -->
+  <div id="chat" class="page hidden mt-24 w-full max-w-md">
+    <h2 class="text-3xl font-bold mb-4">💬 Team Chat (Mock)</h2>
+    <div id="chat-box" class="bg-slate-800 p-4 h-64 overflow-y-auto rounded mb-3">
+      <p class="text-sm text-gray-300">Welcome to the Hackathon team chat!</p>
+    </div>
+    <input id="chat-input" placeholder="Type a message..." class="w-full p-2 bg-slate-700 rounded">
+  </div>
+
+  <!-- GALLERY PAGE -->
+  <div id="gallery" class="page hidden mt-24 w-full max-w-2xl text-center">
+    <h2 class="text-3xl font-bold mb-4">🖼 Event Gallery</h2>
+    <div class="flex gap-4 overflow-x-auto p-2">
+      <img src="https://picsum.photos/200/150?1" class="rounded glow">
+      <img src="https://picsum.photos/200/150?2" class="rounded glow">
+      <img src="https://picsum.photos/200/150?3" class="rounded glow">
+    </div>
+    <button onclick="navigator.clipboard.writeText(window.location.href)" class="mt-4 px-4 py-2 bg-indigo-600 rounded glow">🔗 Copy Page Link</button>
+  </div>
+
+  <!-- SURVEY PAGE -->
+  <div id="survey" class="page hidden mt-24 w-full max-w-md">
+    <h2 class="text-3xl font-bold mb-4">📊 Event Feedback</h2>
+    <form id="survey-form" class="space-y-2">
+      <label>Rate event:</label>
+      <select class="w-full p-2 bg-slate-800 rounded">
+        <option>⭐</option><option>⭐⭐</option><option>⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐⭐⭐</option>
+      </select>
+      <textarea placeholder="Comments..." class="w-full p-2 bg-slate-800 rounded"></textarea>
+      <button class="px-4 py-2 bg-emerald-600 rounded glow">Submit</button>
+    </form>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    // Event creation
+    document.getElementById("event-form").addEventListener("submit", e=>{
+      e.preventDefault();
+      let title=document.getElementById("title").value;
+      let date=document.getElementById("date").value;
+      let location=document.getElementById("location").value;
+      let desc=document.getElementById("description").value;
+      let div=document.createElement("div");
+      div.className="p-4 bg-slate-800 rounded glow";
+      div.innerHTML=`<h3 class="font-semibold">${title}</h3>
+        <p class="text-sm text-gray-400">${date} • ${location}</p>
+        <button onclick="openEvent('${title}')" class="mt-2 px-3 py-1 bg-indigo-600 rounded text-sm">View & RSVP</button>`;
+      document.getElementById("event-list").appendChild(div);
+      e.target.reset();
+    });
+
+    // Event modal
+    function openEvent(title){
+      document.getElementById("modal-title").textContent=title;
+      document.getElementById("event-modal").classList.remove("hidden");
+    }
+    function closeEvent(){
+      document.getElementById("event-modal").classList.add("hidden");
+    }
+
+    // Club modal (simplified)
+    function openClub(name){
+      alert("Details of " + name + " club coming soon!");
+    }
+
+    // Chat mock
+    document.getElementById("chat-input").addEventListener("keypress",e=>{
+      if(e.key==="Enter"){
+        let msg=document.createElement("p");
+        msg.className="text-sm";
+        msg.textContent="You: "+e.target.value;
+        document.getElementById("chat-box").appendChild(msg);
+        e.target.value="";
+      }
+    });
+  </script>
+</body>
+</html>
